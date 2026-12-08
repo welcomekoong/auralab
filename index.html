@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AURALAB — Generative Flow-Field Art & Ambient Synth</title>
+  <meta name="description" content="Sculpt real-time luminous flow-field art with kaleidoscope symmetry and a reactive Web Audio pentatonic synth." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="artCanvas"></canvas>
+
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong>AURALAB</strong>
+      <span class="tag">FLOW + SYNTH</span>
+    </div>
+    <div class="top-actions">
+      <button class="pill-btn" id="soundToggle" title="Toggle Ambient Synth">🔇 Sound Off</button>
+      <button class="pill-btn" id="exportBtn" title="Download PNG Wallpaper">⬇ Save PNG</button>
+      <button class="pill-btn" id="clearBtn" title="Clear Canvas">✕ Clear</button>
+      <button class="pill-btn icon-only" id="hideBtn" title="Toggle Controls (H)">👁</button>
+    </div>
+  </header>
+
+  <div class="hint" id="hint">Drag or move across the canvas to sculpt light & sound</div>
+
+  <footer class="dock" id="dock">
+    <div class="control-group">
+      <span class="group-label">PALETTE</span>
+      <div class="seg" id="paletteSeg">
+        <button class="seg-btn active" data-palette="aurora">Aurora</button>
+        <button class="seg-btn" data-palette="solar">Solar</button>
+        <button class="seg-btn" data-palette="cyber">Cyber</button>
+        <button class="seg-btn" data-palette="biolume">Biolume</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="group-label">FIELD</span>
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn active" data-mode="flow">Flow</button>
+        <button class="seg-btn" data-mode="orbit">Orbit</button>
+        <button class="seg-btn" data-mode="vortex">Vortex</button>
+        <button class="seg-btn" data-mode="bloom">Bloom</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="group-label">SYMMETRY</span>
+      <div class="seg" id="symSeg">
+        <button class="seg-btn" data-sym="1">1x</button>
+        <button class="seg-btn" data-sym="2">2x</button>
+        <button class="seg-btn active" data-sym="6">6x</button>
+      </div>
+    </div>
+
+    <div class="control-group slider-group">
+      <span class="group-label">TRAIL</span>
+      <input type="range" id="trailSlider" min="1" max="14" value="4" />
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
