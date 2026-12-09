@@ -18,23 +18,33 @@
     symmetry: 6,
     trailAlpha: 0.04,
     soundOn: false,
+    frozen: false,
     uiHidden: false,
   };
 
   let W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
-  function resize(clearBg = true) {
+  function resize(preserve = false) {
+    let snapshot = null;
+    if (preserve && canvas.width > 0 && canvas.height > 0) {
+      snapshot = document.createElement('canvas');
+      snapshot.width = canvas.width;
+      snapshot.height = canvas.height;
+      snapshot.getContext('2d').drawImage(canvas, 0, 0);
+    }
     W = window.innerWidth;
     H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.floor(W * DPR);
     canvas.height = Math.floor(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (clearBg) {
-      ctx.fillStyle = '#04060d';
-      ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#04060d';
+    ctx.fillRect(0, 0, W, H);
+    if (snapshot) {
+      ctx.drawImage(snapshot, 0, 0, snapshot.width, snapshot.height, 0, 0, W, H);
     }
   }
   window.addEventListener('resize', () => resize(true));
-  resize(true);
+  resize(false);
 
   // --- Ambient Pentatonic Synth ---
   class AmbientSynth {
@@ -226,6 +236,14 @@
     link.click();
   });
 
+  const freezeBtn = document.getElementById('freezeBtn');
+  function toggleFreeze() {
+    cfg.frozen = !cfg.frozen;
+    freezeBtn.classList.toggle('active', cfg.frozen);
+    freezeBtn.textContent = cfg.frozen ? '▶ Resume' : '⏸ Freeze';
+  }
+  freezeBtn.addEventListener('click', toggleFreeze);
+
   const dock = document.getElementById('dock');
   function toggleUi() {
     cfg.uiHidden = !cfg.uiHidden;
@@ -234,10 +252,18 @@
   document.getElementById('hideBtn').addEventListener('click', toggleUi);
   window.addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() === 'h') toggleUi();
+    else if (e.code === 'Space') {
+      e.preventDefault();
+      toggleFreeze();
+    }
   });
 
   // --- Animation Loop ---
   function tick() {
+    if (cfg.frozen) {
+      requestAnimationFrame(tick);
+      return;
+    }
     time += 0.012;
 
     // Gentle idle demo ribbons so the screen looks alive immediately
